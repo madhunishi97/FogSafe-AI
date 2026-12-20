@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: FogSafe AI - Winter Fog and Air Quality Safety Planner
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: python3.13
+
+Resources:
+  FogSafeWeatherAPI:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: lambda_function.lambda_handler
+      Environment:
+        Variables:
+          OPENWEATHER_API_KEY: ""
+      Events:
+        WeatherAPI:
+          Type: Api
+          Properties:
+            Path: /weather
+            Method: get

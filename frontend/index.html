@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FogSafe AI | Winter Safety Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🌫️ FogSafe <span>AI</span></div>
+        <div class="nav-tag">WINTER SAFETY ASSISTANT</div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">YOUR SMART WINTER COMPANION</p>
+            <h1>Step Out <span>Safely.</span></h1>
+            <p class="subtitle">
+                Check fog, air quality and find a better time
+                to travel before stepping outside.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Enter city (e.g. Coimbatore)"
+                    autocomplete="off"
+                >
+                <button id="searchBtn">Check Weather →</button>
+            </div>
+            <p class="search-hint">Try Coimbatore, Salem, Ooty or Palladam</p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LIVE CONDITIONS</p>
+                    <h2 id="cityName">Your Weather Dashboard</h2>
+                </div>
+                <span id="lastUpdated">Waiting for search</span>
+            </div>
+
+            <div class="verdict-card" id="verdictCard">
+                <div>
+                    <p class="eyebrow">OVERALL OUTDOOR ADVISORY</p>
+                    <h2 id="verdict">Waiting for weather data</h2>
+                    <p id="verdictMessage">
+                        Search for a city to check its current conditions.
+                    </p>
+                </div>
+                <div class="verdict-icon" id="verdictIcon">🌤️</div>
+            </div>
+
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <span class="metric-icon">🌫️</span>
+                    <p>Visibility</p>
+                    <h2 id="visibility">--</h2>
+                    <span id="visibilityStatus">Awaiting data</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-icon">🌡️</span>
+                    <p>Temperature</p>
+                    <h2 id="temperature">--</h2>
+                    <span>Current temperature</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-icon">💧</span>
+                    <p>Humidity</p>
+                    <h2 id="humidity">--</h2>
+                    <span>Relative humidity</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-icon">🌬️</span>
+                    <p>Air Quality Index</p>
+                    <h2 id="aqi">--</h2>
+                    <span id="aqiStatus">Awaiting data</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-icon">🫧</span>
+                    <p>PM2.5</p>
+                    <h2 id="pm25">--</h2>
+                    <span>µg/m³</span>
+                </div>
+
+            </div>
+
+            <section class="recommendation-card">
+                <p class="eyebrow">SMART TRAVEL ADVISOR</p>
+                <h2>🕒 Best Time to Step Out</h2>
+                <h3 id="bestTime">Waiting for forecast data</h3>
+                <p id="bestTimeMessage">
+                    Search a city to check upcoming weather conditions.
+                </p>
+            </section>
+
+        </section>
+
+        <section class="safety-note">
+            <strong>⚠️ Safety Disclaimer</strong>
+            <p>
+                FogSafe AI provides weather-based guidance only.
+                It cannot guarantee road or outdoor safety.
+                Always follow official weather and traffic advisories.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>🌫️ FogSafe AI | Built for safer winter mornings</p>
+        <p>Powered by OpenWeatherMap & AWS</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
