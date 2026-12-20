@@ -36,7 +36,9 @@ class FogSafeHandler(BaseHTTPRequestHandler):
                 }).encode("utf-8")
                 status = 400
 
-            except Exception:
+            except Exception as error:
+                print("Backend error:", error)
+
                 body = json.dumps({
                     "error": "Unable to fetch weather. Please try again later."
                 }).encode("utf-8")
@@ -45,12 +47,23 @@ class FogSafeHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
+
         self.wfile.write(body)
 
+    def log_message(self, format, *args):
+        print("[FogSafe]", format % args)
 
-server = HTTPServer(("127.0.0.1", 8000), FogSafeHandler)
 
-print("FogSafe AI backend running at http://127.0.0.1:8000")
+if __name__ == "__main__":
+    server = HTTPServer(("127.0.0.1", 8000), FogSafeHandler)
 
-server.serve_forever()
+    print("FogSafe AI backend running at http://127.0.0.1:8000")
+
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nFogSafe AI backend stopped.")
+        server.server_close()
